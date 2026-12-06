@@ -1,0 +1,30 @@
+import sys
+from collections import deque
+
+
+def sliding_window_maximum(nums, k):
+    dq = deque()
+    result = []
+
+    for i in range(len(nums)):
+        while dq and dq[0] <= i - k:
+            dq.popleft()
+        while dq and nums[dq[-1]] >= nums[i]:
+            dq.pop()
+        dq.append(i)
+        if i >= k - 1:
+            result.append(nums[dq[0]])
+    return result
+
+
+def main():
+    data = sys.stdin.buffer.read().split()
+    n, k = int(data[0]), int(data[1])
+    lst = list(map(int, data[2 : 2 + n]))
+    res = sliding_window_maximum(lst, k)
+    for i in res:
+        print(i)
+    return 0
+
+
+main()
